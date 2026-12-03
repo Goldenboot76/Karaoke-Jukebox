@@ -57,11 +57,37 @@ class MainActivity : Activity() {
         root.addView(header)
         status = TextView(this).apply { text = "Select the main folder on your USB drive to build your song library."; textSize = 14f; setTextColor(0xFFB8C3CC.toInt()); setPadding(0, 10, 0, 10) }
         root.addView(status)
-        val controls = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        search = EditText(this).apply {hint = "Search title or artist..."setSingleLine(true)
-        controls.addView(search, LinearLayout.LayoutParams(0, 54, 1f))
-        codeInput = EditText(this).apply {hint = "SONG CODE" setSingleLine(true); inputType = android.text.InputType.TYPE_CLASS_NUMBER; textSize = 17f; setTextColor(-1); setHintTextColor(0xFF87939D.toInt()); setBackgroundColor(0xFF202830.toInt()); setPadding(12, 4, 12, 4) }
-        controls.addView(codeInput, LinearLayout.LayoutParams(150, 54).apply { leftMargin = 8 })
+        val controls = LinearLayout(this).apply {
+    orientation = LinearLayout.HORIZONTAL
+    gravity = Gravity.CENTER_VERTICAL
+}
+
+search = EditText(this).apply {
+    hint = "Search title or artist..."
+    setSingleLine(true)
+    textSize = 17f
+    setTextColor(-1)
+    setHintTextColor(0xFF87939D.toInt())
+    setBackgroundColor(0xFF202830.toInt())
+    setPadding(12, 4, 12, 4)
+}
+
+controls.addView(search, LinearLayout.LayoutParams(0, 54, 1f))
+
+codeInput = EditText(this).apply {
+    hint = "SONG CODE"
+    setSingleLine(true)
+    inputType = android.text.InputType.TYPE_CLASS_NUMBER
+    textSize = 17f
+    setTextColor(-1)
+    setHintTextColor(0xFF87939D.toInt())
+    setBackgroundColor(0xFF202830.toInt())
+    setPadding(12, 4, 12, 4)
+}
+
+controls.addView(codeInput, LinearLayout.LayoutParams(150, 54).apply {
+    leftMargin = 8
+})
         controls.addView(button("PLAY CODE") { playCode() })
         controls.addView(button("⌫") { val t = codeInput.text.toString(); if (t.isNotEmpty()) codeInput.setText(t.dropLast(1)) })
         controls.addView(button("CLEAR") { codeInput.setText("") })
